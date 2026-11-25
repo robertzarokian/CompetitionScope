@@ -11,6 +11,7 @@ import { Button } from "@/components/Button";
 import { CompetitorCard } from "@/components/report/CompetitorCard";
 import { SuccessFactorCard, RoadmapCard } from "@/components/report/ReportSections";
 import { LockedSection } from "@/components/report/LockedSection";
+import { AiPeekPanel } from "@/components/report/AiPeekPanel";
 import { LogoWatermark } from "@/components/decor/LogoWatermark";
 
 export default async function ReportPreviewPage({
@@ -70,6 +71,21 @@ export default async function ReportPreviewPage({
             {report.freeTeaserInsight}
           </p>
         </div>
+
+        {/* Free sneak peek of the AI audit */}
+        <AiPeekPanel
+          reportId={id}
+          draft={{
+            companyName: report.answers.companyName,
+            website: report.answers.website,
+            services: report.answers.description.slice(0, 400),
+            competitors: report.competitors.slice(0, 5).map((c) => c.name.slice(0, 100)),
+            scope: "worldwide",
+            city: "",
+            region: "",
+            countryCode: "",
+          }}
+        />
 
         {/* Executive summary */}
         <section className="mt-9">
@@ -158,6 +174,7 @@ export default async function ReportPreviewPage({
               `All ${report.competitors.length} competitor breakdowns, fully detailed`,
               `All ${report.successFactors.length} shared success factors`,
               `Your full ${report.roadmap.length}-step prioritized roadmap`,
+              "Your full AI visibility audit",
               "Trend lines, history, and change alerts",
             ].map((item) => (
               <div key={item} className="flex items-center gap-2.5">
@@ -166,7 +183,7 @@ export default async function ReportPreviewPage({
               </div>
             ))}
           </div>
-          <Link href={`/pricing?report=${id}`} className="mt-7 inline-block">
+          <Link href={`/pricing?report=${id}&from=report`} className="mt-7 inline-block">
             <Button size="lg">
               <FileDown size={16} />
               See Plans

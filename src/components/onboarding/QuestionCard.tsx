@@ -64,6 +64,11 @@ export function QuestionCard({ question, totalSteps }: Props) {
   return (
     <div>
       <ProgressBar current={question.step} total={totalSteps} />
+      {question.step === 1 && (
+        <p className="mt-4 border border-brass-400/40 bg-brass-400/10 px-3.5 py-2.5 text-[13px] text-navy-700">
+          Answer {totalSteps} quick questions and you get a free competitor report plus a free sneak peek of your AI audit.
+        </p>
+      )}
 
       <motion.div
         key={question.id}

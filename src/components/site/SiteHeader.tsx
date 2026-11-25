@@ -38,6 +38,7 @@ export function SiteHeader() {
               }`}
             >
               {link.label}
+              {link.href === "/ai-seo" && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brass-400 align-middle" aria-hidden="true" />}
             </Link>
           ))}
           <Link
@@ -78,6 +79,7 @@ export function SiteHeader() {
               className="py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-navy-700"
             >
               {link.label}
+              {link.href === "/ai-seo" && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brass-400 align-middle" aria-hidden="true" />}
             </Link>
           ))}
           <Link

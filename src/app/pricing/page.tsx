@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Minus } from "lucide-react";
+import { Bot, Check, Lock, Minus } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero, SectionHeading } from "@/components/site/SectionHeading";
 import { FaqList } from "@/components/site/FaqList";
@@ -10,6 +10,7 @@ import { getPlan } from "@/lib/account";
 import { syncUserFromStripe } from "@/lib/billing";
 import { PLANS, STARTING_PRICE_LABEL, isPlanId, type BillingInterval, type PlanId } from "@/lib/plans";
 import { FAQS } from "@/lib/site";
+import { ensureTables, pool } from "@/lib/tables";
 
 export const metadata: Metadata = {
   title: "Pricing: Plans for Ongoing Competitor Tracking",
@@ -49,6 +50,20 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
   if (userId) await syncUserFromStripe(userId);
   const currentPlan = (await getPlan(userId)).id;
 
+  // Someone arriving from the free AI sneak peek is shown what they are about to unlock.
+  const peekReportId = typeof sp.report === "string" && /^[0-9a-f-]{36}$/i.test(sp.report) ? sp.report : null;
+  const fromPeek = sp.from === "ai-peek" && !!peekReportId;
+  let peekCompany: string | null = null;
+  if (fromPeek) {
+    try {
+      await ensureTables();
+      const r = await pool().query("SELECT data->'answers'->>'companyName' AS c FROM reports WHERE id = $1", [peekReportId]);
+      peekCompany = r.rows[0]?.c ?? null;
+    } catch {
+      /* the banner still works without the name */
+    }
+  }
+
   const wanted = typeof sp.plan === "string" && isPlanId(sp.plan) && sp.plan !== "free" ? (sp.plan as PlanId) : null;
   const interval: BillingInterval = sp.interval === "year" ? "year" : "month";
 
@@ -61,6 +76,33 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
       />
 
       <section className="mx-auto w-full max-w-6xl px-6 pb-14 sm:px-10">
+        {fromPeek && (
+          <div className="instrument-panel card-glow relative mb-8 p-6 sm:p-7">
+            <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-brass-300">
+              <Bot size={13} />
+              Your AI audit is waiting
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-cream-50">
+              {peekCompany ? `${peekCompany}'s full AI audit is one step away` : "Your full AI audit is one step away"}
+            </h2>
+            <ul className="mt-4 grid gap-2 text-[14px] text-cream-200 sm:grid-cols-2">
+              {[
+                "What ChatGPT and Claude really say about you",
+                "Who they recommend instead of you",
+                "The websites AI trusts in your industry",
+                "Your backlinks versus your rivals",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2">
+                  <Lock size={13} className="mt-1 shrink-0 text-brass-300" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-cream-300">
+              Every paid plan includes it. Pick one below and you can run the audit right away.
+            </p>
+          </div>
+        )}
         <PlanGrid
           currentPlan={currentPlan}
           loggedIn={!!userId}

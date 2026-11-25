@@ -45,7 +45,11 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       <div className="mx-auto w-full max-w-6xl space-y-8 px-6 pb-16 sm:px-10">
         {sp.subscribed === "1" && plan.id !== "free" && (
           <p className="border border-brass-400/40 bg-brass-400/10 px-4 py-3 text-sm text-brass-700">
-            Welcome to {plan.name}. Add a company below to start tracking.
+            Welcome to {plan.name}. Add a company below to start tracking, or{" "}
+            <Link href="/ai-seo/audit" className="font-medium underline">
+              run your full AI audit now
+            </Link>
+            .
           </p>
         )}
 

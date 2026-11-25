@@ -104,6 +104,11 @@ export function ensureTables(): Promise<void> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
         CREATE INDEX IF NOT EXISTS admin_log_idx ON admin_log (created_at DESC);
+        CREATE TABLE IF NOT EXISTS ai_peeks (
+          report_id TEXT PRIMARY KEY,
+          data JSONB NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
         CREATE TABLE IF NOT EXISTS promo_signups (
           id TEXT PRIMARY KEY,
           email TEXT NOT NULL,
