@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, ClipboardList, FileText, Search, Bot, Telescope } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
-import { HeroScope } from "@/components/landing/HeroScope";
+import { LogoScope } from "@/components/landing/LogoScope";
 import { ShotFrame } from "@/components/landing/ShotFrame";
 import { AiChatMock } from "@/components/landing/AiChatMock";
 import { PromoPopup } from "@/components/landing/PromoPopup";
@@ -78,14 +78,14 @@ export default function Home() {
             </ButtonLink>
             <ButtonLink href="/onboarding/1?goal=ai" variant="secondary" size="lg">
               <Bot size={16} />
-              Free AI sneak peek
+              AI SEO audit
             </ButtonLink>
           </div>
           <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.1em] text-navy-500">
             No credit card. 10 quick questions.
           </p>
         </div>
-        <HeroScope />
+        <LogoScope />
       </section>
 
       {/* Two services, AI SEO emphasized */}
@@ -125,7 +125,7 @@ export default function Home() {
                       AI SEO audit
                     </span>
                     <span className="bg-brass-400 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-navy-950">
-                      Free sneak peek
+                      New
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-2xl font-semibold text-cream-50">Get found by AI</h3>
@@ -135,7 +135,7 @@ export default function Home() {
                   </div>
                   <div className="mt-auto pt-6">
                     <ButtonLink href="/onboarding/1?goal=ai">
-                      Get my free AI sneak peek
+                      Start my AI SEO audit
                       <ArrowRight size={15} />
                     </ButtonLink>
                   </div>
@@ -272,7 +272,7 @@ export default function Home() {
         body="Free competitor report and a free AI sneak peek. No credit card."
         ctaLabel="Get my free report"
         linkHref="/onboarding/1?goal=ai"
-        linkLabel="Or start with the free AI sneak peek"
+        linkLabel="Or start with the AI SEO audit"
       />
     </PageShell>
   );

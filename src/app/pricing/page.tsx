@@ -5,6 +5,7 @@ import { PageHero, SectionHeading } from "@/components/site/SectionHeading";
 import { FaqList } from "@/components/site/FaqList";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PlanGrid } from "@/components/pricing/PlanGrid";
+import { OneTimeCard } from "@/components/pricing/OneTimeCard";
 import { getUserIdFromSession } from "@/lib/auth";
 import { getPlan } from "@/lib/account";
 import { syncUserFromStripe } from "@/lib/billing";
@@ -109,6 +110,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/pricing"
           autoPlan={wanted ? { plan: wanted, interval } : null}
           initialCode={typeof sp.code === "string" ? sp.code.slice(0, 40) : undefined}
         />
+        {currentPlan === "free" && <OneTimeCard reportId={peekReportId} loggedIn={!!userId} />}
       </section>
 
       <section className="border-t border-navy-300/60 py-14">

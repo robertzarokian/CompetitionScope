@@ -4,13 +4,22 @@ import { CheckCircle2, Download, LineChart } from "lucide-react";
 import { readDb } from "@/lib/db";
 import { getUserIdFromSession } from "@/lib/auth";
 import { getPlan } from "@/lib/account";
+import { confirmOneTimeSession } from "@/lib/oneTime";
 import { Logo } from "@/components/Logo";
 import { CompetitorCard } from "@/components/report/CompetitorCard";
 import { SuccessFactorCard, RoadmapCard } from "@/components/report/ReportSections";
 import { LogoWatermark } from "@/components/decor/LogoWatermark";
+import { AdTransparencyPanel } from "@/components/report/AdTransparencyPanel";
 
-export default async function FullReportPage({ params }: PageProps<"/report/[id]/full">) {
+export default async function FullReportPage({ params, searchParams }: PageProps<"/report/[id]/full">) {
   const { id } = await params;
+  const sp = await searchParams;
+
+  // Coming back from the one-time checkout: confirm the payment with Stripe first.
+  if (typeof sp.session_id === "string") {
+    const returning = await getUserIdFromSession();
+    if (returning) await confirmOneTimeSession(sp.session_id, returning);
+  }
 
   const db = await readDb();
   const report = db.reports.find((r) => r.id === id);
@@ -89,6 +98,16 @@ export default async function FullReportPage({ params }: PageProps<"/report/[id]
               <CompetitorCard key={c.name} competitor={c} />
             ))}
           </div>
+        </section>
+
+        <section className="mt-9">
+          <p className="rule-brass mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brass-400">
+            Where they advertise
+          </p>
+          <AdTransparencyPanel
+            company={{ name: report.answers.companyName, website: report.answers.website }}
+            rivals={report.competitors.map((c) => ({ name: c.name, website: c.website }))}
+          />
         </section>
 
         <section className="mt-9">

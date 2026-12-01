@@ -65,7 +65,7 @@ export interface PurchaseRecord {
   userId: string;
   amountCents: number;
   createdAt: string;
-  mode: "stripe" | "payment-link" | "demo";
+  mode: "stripe" | "payment-link" | "demo" | "one-time";
 }
 
 export interface Database {

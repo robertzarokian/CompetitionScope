@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { applyStripeSubscription, stripeClient } from "@/lib/billing";
 import { syncFromCheckoutSession } from "@/lib/billing";
+import { confirmOneTimeSession } from "@/lib/oneTime";
 
 // Stripe requires the raw, unparsed request body to verify webhook signatures.
 // Subscription state is also re-checked with Stripe when customers return to
@@ -30,6 +31,8 @@ export async function POST(request: Request) {
       const session = event.data.object as Stripe.Checkout.Session;
       if (session.mode === "subscription" && session.metadata?.userId) {
         await syncFromCheckoutSession(session.id, session.metadata.userId);
+      } else if (session.mode === "payment" && session.metadata?.kind === "one-time" && session.metadata.userId) {
+        await confirmOneTimeSession(session.id, session.metadata.userId);
       }
     } else if (
       event.type === "customer.subscription.created" ||

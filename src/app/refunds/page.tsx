@@ -26,7 +26,7 @@ export default function RefundsPage() {
         {
           heading: "7 day money-back guarantee",
           body: [
-            "If you are not satisfied with a new paid plan, ask for a refund within 7 days of your first payment and we will refund that payment in full. This applies to monthly and yearly plans.",
+            "If you are not satisfied with a new paid plan or a one-time report, ask for a refund within 7 days of your first payment and we will refund that payment in full. This applies to monthly plans, yearly plans, and one-time reports.",
           ],
         },
         {

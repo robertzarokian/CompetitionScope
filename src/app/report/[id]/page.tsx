@@ -12,6 +12,7 @@ import { CompetitorCard } from "@/components/report/CompetitorCard";
 import { SuccessFactorCard, RoadmapCard } from "@/components/report/ReportSections";
 import { LockedSection } from "@/components/report/LockedSection";
 import { AiPeekPanel } from "@/components/report/AiPeekPanel";
+import { ONE_TIME_CENTS, formatPrice } from "@/lib/plans";
 import { LogoWatermark } from "@/components/decor/LogoWatermark";
 
 export default async function ReportPreviewPage({
@@ -191,6 +192,12 @@ export default async function ReportPreviewPage({
           </Link>
           <p className="mt-3 font-mono text-[11px] uppercase tracking-wide text-cream-300">
             Plans from {STARTING_PRICE_LABEL}/month. Cancel anytime.
+          </p>
+          <p className="mt-4 text-sm text-cream-200">
+            Just need this one report?{" "}
+            <Link href={`/pricing?report=${id}&from=one-time`} className="font-semibold text-brass-300 underline underline-offset-2">
+              Get it once for {formatPrice(ONE_TIME_CENTS)}
+            </Link>
           </p>
         </section>
       </main>

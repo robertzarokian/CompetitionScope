@@ -59,8 +59,8 @@ export const PLANS: Record<PlanId, Plan> = {
     id: "starter",
     name: "Starter",
     tagline: "Stay on top of one company",
-    monthlyCents: 1799,
-    annualCents: annual(1799),
+    monthlyCents: 599,
+    annualCents: annual(599),
     features: [
       "Full competitor reports",
       "Monthly competitor refresh",
@@ -85,8 +85,8 @@ export const PLANS: Record<PlanId, Plan> = {
     id: "growth",
     name: "Growth",
     tagline: "Weekly tracking for serious competition",
-    monthlyCents: 3499,
-    annualCents: annual(3499),
+    monthlyCents: 1299,
+    annualCents: annual(1299),
     features: [
       "Everything in Starter",
       "Weekly checks",
@@ -111,8 +111,8 @@ export const PLANS: Record<PlanId, Plan> = {
     id: "agency",
     name: "Agency",
     tagline: "Run it for your clients",
-    monthlyCents: 9999,
-    annualCents: annual(9999),
+    monthlyCents: 3999,
+    annualCents: annual(3999),
     features: [
       "Everything in Growth",
       "Up to 10 clients",
@@ -132,6 +132,10 @@ export const PLANS: Record<PlanId, Plan> = {
     },
   },
 };
+
+// One report, one company, no subscription: the full competitor report plus the
+// full AI SEO audit. It includes no monitoring.
+export const ONE_TIME_CENTS = 1499;
 
 export const PAID_PLANS: PlanId[] = ["starter", "growth", "agency"];
 

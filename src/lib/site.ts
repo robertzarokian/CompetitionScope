@@ -80,7 +80,7 @@ export const FAQS: FaqItem[] = [
   {
     id: "cost",
     question: "How much does it cost?",
-    answer: `Plans start at ${STARTING_PRICE_LABEL} a month. Pay yearly and you get 2 months free. There are no setup fees, and the free preview costs nothing.`,
+    answer: `Plans start at ${STARTING_PRICE_LABEL} a month. Pay yearly and you get 2 months free. There are no setup fees, and the free preview costs nothing. If you do not want a subscription, you can unlock a single report, with its full AI audit, for a one-time payment.`,
   },
   {
     id: "cancel",
