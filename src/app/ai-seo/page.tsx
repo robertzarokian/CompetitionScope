@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ButtonLink } from "@/components/ButtonLink";
+import { AuditTool } from "@/components/audit/AuditTool";
 import { PageShell } from "@/components/site/PageShell";
 import { PageHero, SectionHeading } from "@/components/site/SectionHeading";
 import { FaqList } from "@/components/site/FaqList";
@@ -52,14 +52,16 @@ export default function AiSeoPage() {
         title="Get your business recommended by AI"
         intro="Customers now ask AI assistants who to hire and what to buy. CompetitionScope shows you how those answers get made: who gets named, why, and which websites the AI trusts. Then you know what to do to make the list."
       />
-      <section className="mx-auto -mt-2 flex w-full max-w-6xl flex-wrap items-center gap-3 px-6 pb-12 sm:px-10">
-        <ButtonLink href="/ai-seo/audit" size="lg">
-          Start your audit
-          <ArrowRight size={16} />
-        </ButtonLink>
-        <ButtonLink href="/ai-seo/what-is-ai-seo" variant="secondary" size="lg">
-          What is AI SEO?
-        </ButtonLink>
+      <section id="audit" className="mx-auto w-full max-w-4xl scroll-mt-6 px-6 pb-12 sm:px-10">
+        <AuditTool />
+        <p className="mt-4 text-center">
+          <Link
+            href="/ai-seo/what-is-ai-seo"
+            className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass-600 underline-offset-4 hover:underline"
+          >
+            What is AI SEO?
+          </Link>
+        </p>
       </section>
 
       <section className="border-t border-navy-300/60 py-14">
@@ -144,7 +146,7 @@ export default function AiSeoPage() {
       <CtaBand
         title="Find out if AI recommends you."
         body="Enter your details, then choose a plan to reveal your AI visibility audit."
-        ctaHref="/ai-seo/audit"
+        ctaHref="#audit"
         ctaLabel="Start your audit"
         linkHref="/ai-seo/what-is-ai-seo"
         linkLabel="What is AI SEO?"
