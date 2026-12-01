@@ -144,6 +144,7 @@ export function AuditTool() {
       } catch {
         /* ignore */
       }
+      setDraft(values);
       setLocked(values);
       return;
     }
